@@ -1,0 +1,72 @@
+{% extends "core/base.html" %}
+{% load core_tags %}
+
+{% block title %}料金表 | キャバドレスお直し専門{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="page-hero-content">
+        <p class="page-hero-label">Pricing</p>
+        <h1>料金表</h1>
+        <p>わかりやすいシンプルな料金体系です。</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <!-- Shipping notice -->
+        <div class="pricing-notice">
+            <div class="pricing-notice-icon"><i class="fas fa-truck"></i></div>
+            <div>
+                <p class="pricing-notice-title">送料について</p>
+                <p>1着の場合：送料 <strong>{{ shipping_fee|currency }}</strong></p>
+                <p>{{ free_shipping_threshold }}着以上：<strong class="text-accent">送料無料！</strong></p>
+            </div>
+        </div>
+
+        <!-- Pricing table -->
+        <div class="pricing-table">
+            <div class="pricing-table-header">
+                <div class="pricing-col-name">お直しメニュー</div>
+                <div class="pricing-col-price">料金（税込）</div>
+            </div>
+            {% for service in services %}
+            <div class="pricing-table-row">
+                <div class="pricing-col-name">
+                    <strong>{{ service.name }}</strong>
+                    {% if service.description %}
+                    <span class="pricing-desc">{{ service.description }}</span>
+                    {% endif %}
+                </div>
+                <div class="pricing-col-price">{{ service.price|currency }}</div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="info-box">
+            <h3><i class="fas fa-credit-card"></i> お支払い方法</h3>
+            <div class="payment-methods">
+                <div class="payment-method">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <span>クレジットカード</span>
+                </div>
+                <div class="payment-method">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>PayPay</span>
+                </div>
+                <div class="payment-method">
+                    <i class="fas fa-university"></i>
+                    <span>銀行振込</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-action">
+            <a href="{% url 'order_form' %}" class="btn btn-primary btn-lg">
+                <i class="fas fa-scissors"></i> お直しを依頼する
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

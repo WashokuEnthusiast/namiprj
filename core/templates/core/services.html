@@ -1,0 +1,48 @@
+{% extends "core/base.html" %}
+{% load core_tags %}
+
+{% block title %}サービス内容 | キャバドレスお直し専門{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="page-hero-content">
+        <p class="page-hero-label">Services</p>
+        <h1>サービス内容</h1>
+        <p>キャバドレスに特化したお直しメニューをご用意しています。</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="services-detail">
+            {% for service in services %}
+            <div class="service-detail-card">
+                <div class="service-detail-header">
+                    <h3>{{ service.name }}</h3>
+                    <span class="service-detail-price">{{ service.price|currency }}</span>
+                </div>
+                {% if service.description %}
+                <p class="service-detail-desc">{{ service.description }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="info-box">
+            <h3><i class="fas fa-info-circle"></i> ご注意事項</h3>
+            <ul>
+                <li>料金はすべて税込価格です。</li>
+                <li>ドレスの素材・装飾・状態によっては、追加料金が発生する場合がございます。</li>
+                <li>複数のお直しを同時にご依頼の場合、セット割引もご相談ください。</li>
+                <li>お直し内容が不明な場合は、お気軽にお問い合わせください。</li>
+            </ul>
+        </div>
+
+        <div class="section-action">
+            <a href="{% url 'order_form' %}" class="btn btn-primary btn-lg">
+                <i class="fas fa-scissors"></i> お直しを依頼する
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

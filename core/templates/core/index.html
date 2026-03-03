@@ -1,0 +1,167 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% load core_tags %}
+
+{% block title %}キャバドレスお直し専門 | Dress Atelier{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <p class="hero-label">Dress Alteration Service</p>
+        <h1 class="hero-title">
+            あなたのドレスを<br>
+            <span class="hero-accent">もっと美しく</span>
+        </h1>
+        <p class="hero-subtitle">
+            キャバドレス専門のお直しサービス。<br>
+            丈詰め・サイズ直し・装飾修理まで<br>
+            プロの技術でお気に入りの一着を蘇らせます。
+        </p>
+        <div class="hero-actions">
+            <a href="{% url 'order_form' %}" class="btn btn-primary btn-lg">
+                <i class="fas fa-scissors"></i> お直しを依頼する
+            </a>
+            <a href="{% url 'pricing' %}" class="btn btn-outline btn-lg">
+                料金を見る
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="section features">
+    <div class="container">
+        <div class="section-header">
+            <p class="section-label">Why Choose Us</p>
+            <h2 class="section-title">選ばれる3つの理由</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <h3>キャバドレス専門</h3>
+                <p>ビジュー・スパンコール・レースなど、繊細な装飾付きドレスの扱いに豊富な経験があります。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-truck-fast"></i>
+                </div>
+                <h3>全国対応・簡単発送</h3>
+                <p>全国どこからでもご依頼OK。ドレスを発送するだけでお直しが完了します。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <h3>かんたんお支払い</h3>
+                <p>クレジットカード・PayPay・銀行振込に対応。お好きな方法でお支払いいただけます。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Preview -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <p class="section-label">Services</p>
+            <h2 class="section-title">お直しメニュー</h2>
+        </div>
+        <div class="services-grid">
+            {% for service in services %}
+            <div class="service-card">
+                <div class="service-card-inner">
+                    <h3 class="service-name">{{ service.name }}</h3>
+                    {% if service.description %}
+                    <p class="service-desc">{{ service.description }}</p>
+                    {% endif %}
+                    <p class="service-price">{{ service.price|currency }}<span class="tax">（税込）</span></p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="section-action">
+            <a href="{% url 'pricing' %}" class="btn btn-secondary">料金表を見る <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- How it works -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <p class="section-label">How It Works</p>
+            <h2 class="section-title">ご利用の流れ</h2>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <h3>ご依頼・お支払い</h3>
+                    <p>フォームからお直し内容を選んでご依頼。オンラインでお支払い完了。</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <h3>ドレスを発送</h3>
+                    <p>お客様からドレスを元払いにてお送りください。</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                    <h3>お直し作業</h3>
+                    <p>プロの技術で丁寧にお直しいたします。</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <h3>お届け</h3>
+                    <p>お直し完了後、メール便にて返送いたします。</p>
+                </div>
+            </div>
+        </div>
+        <div class="section-action">
+            <a href="{% url 'guide' %}" class="btn btn-secondary">詳しい流れを見る <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- Shipping Info -->
+<section class="section section-accent">
+    <div class="container">
+        <div class="shipping-banner">
+            <div class="shipping-icon">
+                <i class="fas fa-gift"></i>
+            </div>
+            <div class="shipping-text">
+                <h3>2着以上のご依頼で<span class="highlight">送料無料！</span></h3>
+                <p>1着の場合は送料{{ SHIPPING_FEE|default:"500" }}円がかかります。お友達と一緒のご依頼もおすすめです！</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section cta-section">
+    <div class="container">
+        <div class="cta-box">
+            <h2>お気に入りのドレス、<br>まずはお気軽にご相談ください</h2>
+            <p>ドレスの状態やご希望をお伝えいただければ、最適なお直しをご提案いたします。</p>
+            <div class="cta-buttons">
+                <a href="{% url 'order_form' %}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-scissors"></i> お直しを依頼する
+                </a>
+                <a href="{% url 'contact' %}" class="btn btn-outline btn-lg">
+                    <i class="fas fa-envelope"></i> お問い合わせ
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,109 @@
+{% load static %}
+{% load core_tags %}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}キャバドレスお直し専門{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}キャバクラドレスのお直し専門サービス。丈詰め・サイズ直し・装飾修理など、プロの技術でお気に入りのドレスを蘇らせます。{% endblock %}">
+    <meta name="keywords" content="キャバドレス,お直し,リフォーム,ドレス修理,丈詰め,サイズ直し">
+
+    <!-- OGP -->
+    <meta property="og:title" content="{% block og_title %}キャバドレスお直し専門{% endblock %}">
+    <meta property="og:description" content="キャバドレスのお直し専門サービス">
+    <meta property="og:type" content="website">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="{% url 'index' %}" class="logo">
+                <span class="logo-main">Dress Atelier</span>
+                <span class="logo-sub">キャバドレスお直し専門</span>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="メニュー">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <nav class="nav" id="navMenu">
+            <ul class="nav-list">
+                <li><a href="{% url 'index' %}">トップ</a></li>
+                <li><a href="{% url 'services' %}">サービス内容</a></li>
+                <li><a href="{% url 'pricing' %}">料金表</a></li>
+                <li><a href="{% url 'guide' %}">ご利用ガイド</a></li>
+                <li><a href="{% url 'faq' %}">よくある質問</a></li>
+                <li><a href="{% url 'contact' %}">お問い合わせ</a></li>
+                <li><a href="{% url 'order_form' %}" class="nav-cta">ご依頼はこちら</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="footer-logo">Dress Atelier</span>
+                <p class="footer-tagline">あなたの大切なドレスを、<br>プロの技術でもっと美しく。</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>メニュー</h4>
+                    <ul>
+                        <li><a href="{% url 'services' %}">サービス内容</a></li>
+                        <li><a href="{% url 'pricing' %}">料金表</a></li>
+                        <li><a href="{% url 'guide' %}">ご利用ガイド</a></li>
+                        <li><a href="{% url 'faq' %}">よくある質問</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>ご注文・お問い合わせ</h4>
+                    <ul>
+                        <li><a href="{% url 'order_form' %}">ご依頼フォーム</a></li>
+                        <li><a href="{% url 'contact' %}">お問い合わせ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>法的情報</h4>
+                    <ul>
+                        <li><a href="{% url 'tokushoho' %}">特定商取引法に基づく表記</a></li>
+                        <li><a href="{% url 'privacy' %}">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Dress Atelier All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Fixed CTA (mobile) -->
+    <div class="fixed-cta">
+        <a href="{% url 'order_form' %}" class="fixed-cta-btn">
+            <i class="fas fa-scissors"></i> 今すぐお直しを依頼する
+        </a>
+    </div>
+
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

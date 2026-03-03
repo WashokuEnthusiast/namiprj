@@ -1,0 +1,42 @@
+{% extends "core/base.html" %}
+{% load core_tags %}
+
+{% block title %}ご注文完了 | キャバドレスお直し専門{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container container-sm">
+        <div class="complete-box">
+            <div class="complete-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h1 class="complete-title">ご注文ありがとうございます</h1>
+            <p class="complete-subtitle">お支払いが完了しました。</p>
+
+            <div class="complete-order-info">
+                <div class="complete-order-number">
+                    <span class="label">注文番号</span>
+                    <span class="value">{{ order.order_number }}</span>
+                </div>
+                <div class="complete-order-total">
+                    <span class="label">お支払い金額</span>
+                    <span class="value">{{ order.total|currency }}</span>
+                </div>
+            </div>
+
+            <div class="complete-next-steps">
+                <h3>次のステップ</h3>
+                <ol>
+                    <li>確認メールをお送りしました。メールに記載の住所へドレスをお送りください。</li>
+                    <li>ドレス到着後、お直し作業に入ります。</li>
+                    <li>完了次第、メール便にてお届けいたします。</li>
+                </ol>
+            </div>
+
+            <div class="complete-actions">
+                <a href="{% url 'index' %}" class="btn btn-primary">トップページに戻る</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

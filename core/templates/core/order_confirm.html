@@ -1,0 +1,151 @@
+{% extends "core/base.html" %}
+{% load core_tags %}
+
+{% block title %}注文内容の確認 | キャバドレスお直し専門{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero-sm">
+    <div class="page-hero-content">
+        <h1>ご注文内容の確認</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container container-sm">
+
+        <!-- Order Summary -->
+        <div class="confirm-section">
+            <h3 class="confirm-heading"><i class="fas fa-scissors"></i> お直し内容</h3>
+            <div class="confirm-items">
+                {% for item in cart_items %}
+                <div class="confirm-item">
+                    <span class="confirm-item-name">{{ item.service.name }} x {{ item.quantity }}</span>
+                    <span class="confirm-item-price">{{ item.subtotal|currency }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="confirm-totals">
+                <div class="confirm-row">
+                    <span>小計</span>
+                    <span>{{ subtotal|currency }}</span>
+                </div>
+                <div class="confirm-row">
+                    <span>送料{% if shipping_fee == 0 %}（{{ total_quantity }}着以上で無料）{% endif %}</span>
+                    <span>{% if shipping_fee == 0 %}¥0（無料）{% else %}{{ shipping_fee|currency }}{% endif %}</span>
+                </div>
+                <div class="confirm-row confirm-total">
+                    <span>合計</span>
+                    <span>{{ total|currency }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Info -->
+        <div class="confirm-section">
+            <h3 class="confirm-heading"><i class="fas fa-user"></i> お客様情報</h3>
+            <dl class="confirm-dl">
+                <dt>お名前</dt>
+                <dd>{{ form_data.customer_name }}</dd>
+                <dt>メールアドレス</dt>
+                <dd>{{ form_data.customer_email }}</dd>
+                <dt>電話番号</dt>
+                <dd>{{ form_data.customer_phone }}</dd>
+                {% if form_data.customer_note %}
+                <dt>備考・ご要望</dt>
+                <dd>{{ form_data.customer_note }}</dd>
+                {% endif %}
+            </dl>
+        </div>
+
+        <!-- Payment Method Selection -->
+        <div class="confirm-section">
+            <h3 class="confirm-heading"><i class="fas fa-credit-card"></i> お支払い方法</h3>
+            <form method="post" action="{% url 'order_create' %}" id="paymentForm">
+                {% csrf_token %}
+
+                <div class="payment-options">
+                    <label class="payment-option active">
+                        <input type="radio" name="payment_method" value="credit_card" checked>
+                        <div class="payment-option-inner">
+                            <div class="payment-option-icon">
+                                <i class="fab fa-cc-visa"></i>
+                                <i class="fab fa-cc-mastercard"></i>
+                            </div>
+                            <div class="payment-option-text">
+                                <strong>クレジットカード</strong>
+                                <small>Visa / Mastercard / JCB / AMEX</small>
+                            </div>
+                        </div>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment_method" value="paypay">
+                        <div class="payment-option-inner">
+                            <div class="payment-option-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div class="payment-option-text">
+                                <strong>PayPay</strong>
+                                <small>PayPayアプリでお支払い</small>
+                            </div>
+                        </div>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment_method" value="bank_transfer">
+                        <div class="payment-option-inner">
+                            <div class="payment-option-icon">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <div class="payment-option-text">
+                                <strong>銀行振込</strong>
+                                <small>振込先情報をご案内します</small>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Bank transfer info (shown when selected) -->
+                <div class="bank-info-preview" id="bankInfoPreview" style="display:none;">
+                    <p class="bank-info-note"><i class="fas fa-info-circle"></i> ご注文確定後に振込先情報を表示・メールでお送りします。入金確認後に作業を開始いたします。</p>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg btn-block" id="payBtn">
+                    <span id="payBtnText">お支払いに進む</span>
+                    <span id="payBtnAmount">{{ total|currency }}</span>
+                </button>
+            </form>
+
+            <a href="{% url 'order_form' %}" class="btn btn-ghost btn-block">
+                <i class="fas fa-arrow-left"></i> 注文内容を修正する
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const options = document.querySelectorAll('.payment-option');
+    const bankInfo = document.getElementById('bankInfoPreview');
+    const payBtnText = document.getElementById('payBtnText');
+
+    options.forEach(option => {
+        const radio = option.querySelector('input[type="radio"]');
+        radio.addEventListener('change', function() {
+            options.forEach(o => o.classList.remove('active'));
+            option.classList.add('active');
+
+            if (this.value === 'bank_transfer') {
+                bankInfo.style.display = 'block';
+                payBtnText.textContent = '注文を確定する';
+            } else {
+                bankInfo.style.display = 'none';
+                payBtnText.textContent = 'お支払いに進む';
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

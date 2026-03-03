@@ -1,0 +1,20 @@
+{% extends "core/base.html" %}
+
+{% block title %}送信完了 | キャバドレスお直し専門{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container container-sm">
+        <div class="complete-box">
+            <div class="complete-icon">
+                <i class="fas fa-paper-plane"></i>
+            </div>
+            <h1 class="complete-title">お問い合わせを受け付けました</h1>
+            <p class="complete-subtitle">内容を確認の上、折り返しご連絡いたします。<br>通常1〜2営業日以内にお返事いたします。</p>
+            <div class="complete-actions">
+                <a href="{% url 'index' %}" class="btn btn-primary">トップページに戻る</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends "core/base.html" %}
+
+{% block title %}ご利用ガイド | キャバドレスお直し専門{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="page-hero-content">
+        <p class="page-hero-label">Guide</p>
+        <h1>ご利用ガイド</h1>
+        <p>初めての方でも安心。かんたん4ステップでお直し完了。</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="guide-steps">
+            <div class="guide-step">
+                <div class="guide-step-header">
+                    <span class="guide-step-num">STEP 1</span>
+                    <h3>ご依頼・お支払い</h3>
+                </div>
+                <div class="guide-step-body">
+                    <p>ご依頼フォームから、お直しメニューを選択してください。ドレスの写真を添付いただくとスムーズです。</p>
+                    <ul class="guide-list">
+                        <li>お直しメニューを選択</li>
+                        <li>お名前・連絡先を入力</li>
+                        <li>ドレスの写真を添付（任意）</li>
+                        <li>ご要望があれば備考欄に記入</li>
+                        <li>お支払い方法を選択して決済</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="guide-step">
+                <div class="guide-step-header">
+                    <span class="guide-step-num">STEP 2</span>
+                    <h3>ドレスを発送</h3>
+                </div>
+                <div class="guide-step-body">
+                    <p>ご注文確認メールに記載の住所へ、ドレスを元払いにてお送りください。</p>
+                    <div class="guide-note">
+                        <i class="fas fa-lightbulb"></i>
+                        <p>汚れやシミがある場合は、クリーニング後にお送りいただくとよりキレイに仕上がります。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="guide-step">
+                <div class="guide-step-header">
+                    <span class="guide-step-num">STEP 3</span>
+                    <h3>お直し作業</h3>
+                </div>
+                <div class="guide-step-body">
+                    <p>ドレス到着後、プロの技術で丁寧にお直しいたします。</p>
+                    <ul class="guide-list">
+                        <li>通常5〜10営業日程度で完了</li>
+                        <li>作業状況はメールまたはLINEでご連絡</li>
+                        <li>追加のお直しが必要な場合は事前にご相談</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="guide-step">
+                <div class="guide-step-header">
+                    <span class="guide-step-num">STEP 4</span>
+                    <h3>お届け</h3>
+                </div>
+                <div class="guide-step-body">
+                    <p>お直し完了後、メール便にて返送いたします。</p>
+                    <div class="guide-note">
+                        <i class="fas fa-info-circle"></i>
+                        <p>返送料はお直し料金に含まれています。追加のご負担はございません。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-action">
+            <a href="{% url 'order_form' %}" class="btn btn-primary btn-lg">
+                <i class="fas fa-scissors"></i> お直しを依頼する
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

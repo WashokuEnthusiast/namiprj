@@ -1,0 +1,59 @@
+{% extends "core/base.html" %}
+{% load core_tags %}
+
+{% block title %}ご注文完了（銀行振込） | キャバドレスお直し専門{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container container-sm">
+        <div class="complete-box">
+            <div class="complete-icon complete-icon-bank">
+                <i class="fas fa-university"></i>
+            </div>
+            <h1 class="complete-title">ご注文を受け付けました</h1>
+            <p class="complete-subtitle">下記口座へのお振込をお願いいたします。</p>
+
+            <div class="complete-order-info">
+                <div class="complete-order-number">
+                    <span class="label">注文番号</span>
+                    <span class="value">{{ order.order_number }}</span>
+                </div>
+                <div class="complete-order-total">
+                    <span class="label">お振込金額</span>
+                    <span class="value">{{ order.total|currency }}</span>
+                </div>
+            </div>
+
+            <div class="bank-transfer-info">
+                <h3><i class="fas fa-university"></i> お振込先</h3>
+                <dl class="bank-dl">
+                    <dt>金融機関</dt>
+                    <dd>{{ bank_info.bank_name }}</dd>
+                    <dt>支店名</dt>
+                    <dd>{{ bank_info.branch_name }}</dd>
+                    <dt>口座種別</dt>
+                    <dd>{{ bank_info.account_type }}</dd>
+                    <dt>口座番号</dt>
+                    <dd>{{ bank_info.account_number }}</dd>
+                    <dt>口座名義</dt>
+                    <dd>{{ bank_info.account_holder }}</dd>
+                </dl>
+                <p class="bank-notice"><i class="fas fa-exclamation-triangle"></i> 入金確認後に作業を開始いたします。3営業日以内にお振込ください。</p>
+            </div>
+
+            <div class="complete-next-steps">
+                <h3>次のステップ</h3>
+                <ol>
+                    <li>上記口座へお振込ください。</li>
+                    <li>入金確認後、発送先をメールでご案内します。</li>
+                    <li>ドレスをお送りいただき、お直し完了後に返送いたします。</li>
+                </ol>
+            </div>
+
+            <div class="complete-actions">
+                <a href="{% url 'index' %}" class="btn btn-primary">トップページに戻る</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

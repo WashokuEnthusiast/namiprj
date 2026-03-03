@@ -1,0 +1,107 @@
+{% extends "core/base.html" %}
+
+{% block title %}よくある質問 | キャバドレスお直し専門{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="page-hero-content">
+        <p class="page-hero-label">FAQ</p>
+        <h1>よくあるご質問</h1>
+        <p>お客様からよくいただくご質問をまとめました。</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="faq-list">
+            {% for faq in faqs %}
+            <div class="faq-item">
+                <button class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                    <span class="faq-q-label">Q</span>
+                    <span class="faq-q-text">{{ faq.question }}</span>
+                    <i class="fas fa-chevron-down faq-arrow"></i>
+                </button>
+                <div class="faq-answer">
+                    <span class="faq-a-label">A</span>
+                    <div class="faq-a-text">{{ faq.answer|linebreaksbr }}</div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="faq-item">
+                <button class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                    <span class="faq-q-label">Q</span>
+                    <span class="faq-q-text">どのくらいで届きますか？</span>
+                    <i class="fas fa-chevron-down faq-arrow"></i>
+                </button>
+                <div class="faq-answer">
+                    <span class="faq-a-label">A</span>
+                    <div class="faq-a-text">ドレス到着後、通常5〜10営業日程度でお直しが完了し返送いたします。お急ぎの場合は事前にご相談ください。</div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                    <span class="faq-q-label">Q</span>
+                    <span class="faq-q-text">どうやって送ればいいですか？</span>
+                    <i class="fas fa-chevron-down faq-arrow"></i>
+                </button>
+                <div class="faq-answer">
+                    <span class="faq-a-label">A</span>
+                    <div class="faq-a-text">ご注文後にお送りする確認メールに、発送先住所を記載しております。お客様ご負担の元払いにてお送りください。宅配便、ゆうパックなどお好きな方法でお送りいただけます。</div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                    <span class="faq-q-label">Q</span>
+                    <span class="faq-q-text">クレジットカードを持っていないのですが…</span>
+                    <i class="fas fa-chevron-down faq-arrow"></i>
+                </button>
+                <div class="faq-answer">
+                    <span class="faq-a-label">A</span>
+                    <div class="faq-a-text">PayPayまたは銀行振込でのお支払いが可能です。お支払い方法はご依頼フォームで選択いただけます。</div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                    <span class="faq-q-label">Q</span>
+                    <span class="faq-q-text">ドレス以外のお直しもできますか？</span>
+                    <i class="fas fa-chevron-down faq-arrow"></i>
+                </button>
+                <div class="faq-answer">
+                    <span class="faq-a-label">A</span>
+                    <div class="faq-a-text">キャバドレスに関連するものであれば対応可能です。ボレロ、ショールなども承っております。詳しくはお問い合わせください。</div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                    <span class="faq-q-label">Q</span>
+                    <span class="faq-q-text">返送料はかかりますか？</span>
+                    <i class="fas fa-chevron-down faq-arrow"></i>
+                </button>
+                <div class="faq-answer">
+                    <span class="faq-a-label">A</span>
+                    <div class="faq-a-text">返送料はお直し料金に含まれておりますので、追加のご負担はございません。メール便にてお届けいたします。</div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                    <span class="faq-q-label">Q</span>
+                    <span class="faq-q-text">2着以上まとめて依頼できますか？</span>
+                    <i class="fas fa-chevron-down faq-arrow"></i>
+                </button>
+                <div class="faq-answer">
+                    <span class="faq-a-label">A</span>
+                    <div class="faq-a-text">はい、もちろんです！2着以上のご依頼で送料が無料になりますので、まとめてのご依頼がお得です。</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="section-action">
+            <p class="text-muted">上記で解決しない場合はお気軽にお問い合わせください。</p>
+            <a href="{% url 'contact' %}" class="btn btn-secondary">
+                <i class="fas fa-envelope"></i> お問い合わせ
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
